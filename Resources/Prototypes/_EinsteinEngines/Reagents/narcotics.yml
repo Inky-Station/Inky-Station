@@ -31,12 +31,17 @@
             Asphyxiation: 2
       # inkymed
       - !type:ModifyHeartRate
-        amount: -5
-        lowerCap: 41
-      - !type:ModifyHeartRate
-        amount: -5 # if you OD on morphine well gg bro
         conditions:
         - !type:ReagentCondition
           reagent: Morphine
-          min: 16
+          max: 10.99
+        amount: -3.5
+        lowerCap: 44
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Heroin
+          min: 11
+        amount: -7
+        lowerCap: 0
       # /inkymed
