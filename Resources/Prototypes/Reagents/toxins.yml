@@ -378,13 +378,7 @@
             Bloodloss: 5
       # inkymed
       - !type:ModifyHeartRate
-        amount: -10
-        conditions:
-        - !type:ReagentCondition
-          reagent: Lexorin
-          min: 5
-      - !type:ModifyHeartRate
-        amount: -6
+        amount: -7
       # /inkymed
 
 - type: reagent
