@@ -119,6 +119,9 @@ public sealed partial class HeartRateSystem : EntitySystem // todo godmode bypas
         // if the bloodstream has more blood that its max it shouldnt slow down the heart todo inkymed hypervolemia?
         var bloodPart = Math.Min(1f, (solution.Volume / blood.BloodReferenceSolution.Volume).Float());
 
+        if (bloodPart >= 1f)
+            return;
+
         var newRate = heart.NormalRate * (2 - bloodPart); // i.e. 30% of bs volume = +70% to the bpm
         if (newRate > heart.CurrentRate)
             SetRate(uid, heart, newRate, false);

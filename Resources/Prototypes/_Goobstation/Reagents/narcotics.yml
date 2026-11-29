@@ -93,8 +93,19 @@
         probability: 0.05
       # inkymed
       - !type:ModifyHeartRate
-        amount: -6
-        lowerCap: 19
+        conditions:
+        - !type:ReagentCondition
+          reagent: Fentanyl
+          max: 1.99
+        amount: -5.5
+        lowerCap: 33
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Fentanyl
+          min: 2
+        amount: -9
+        lowerCap: 0
       - !type:ModifyStatusEffect
         effectProto: StatusEffectOpiated
         type: Add
@@ -303,16 +314,19 @@
           min: 10.5
       # inkymed
       - !type:ModifyHeartRate
-        amount: -3
-        lowerCap: 19 # fent lives matter
-      - !type:ModifyStatusEffect
         conditions:
         - !type:ReagentCondition
           reagent: Heroin
-          min: 3
-        effectProto: StatusEffectOpiated
-        type: Add
-        time: 20
+          max: 3.99
+        amount: -3.5
+        lowerCap: 44
+      - !type:ModifyHeartRate
+        conditions:
+        - !type:ReagentCondition
+          reagent: Heroin
+          min: 4
+        amount: -7
+        lowerCap: 0
       # /inkymed
 
 - type: reagent
