@@ -1,3 +1,4 @@
+using System.Collections.Generic; // inky edit
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
@@ -19,7 +20,7 @@ public sealed partial class MapMigrationSystem : EntitySystem
 {
     [Dependency] private IResourceManager _resMan = default!;
 
-    private const string MigrationFile = "/migration.yml";
+    private readonly List<string> MigrationFiles = ["/migration.yml", "/migrationInky.yml"]; // inky edit
 
     public override void Initialize()
     {
@@ -27,23 +28,20 @@ public sealed partial class MapMigrationSystem : EntitySystem
         SubscribeLocalEvent<BeforeEntityReadEvent>(OnBeforeReadEvent);
 
 #if DEBUG
-        if (!TryReadFile(out var mappings))
-            return;
+        // inky edit
+        var migrations = new BeforeEntityReadEvent();
+        OnBeforeReadEvent(migrations);
 
-        // Verify that all of the entries map to valid entity prototypes.
-        foreach (var node in mappings.Children.Values)
-        {
-            var newId = ((ValueDataNode) node).Value;
-            if (!string.IsNullOrEmpty(newId) && newId != "null")
-                DebugTools.Assert(ProtoMan.HasIndex<EntityPrototype>(newId), $"{newId} is not an entity prototype.");
-        }
+        foreach (var newId in migrations.RenamedPrototypes.Values)
+            DebugTools.Assert(ProtoMan.HasIndex<EntityPrototype>(newId), $"{newId} is not an entity prototype.");
+        // /inky edit
 #endif
     }
 
-    private bool TryReadFile([NotNullWhen(true)] out MappingDataNode? mappings)
+    private bool TryReadFile(string migrationFile, [NotNullWhen(true)] out MappingDataNode? mappings) // inky edit
     {
         mappings = null;
-        var path = new ResPath(MigrationFile);
+        var path = new ResPath(migrationFile); // inky edit
         if (!_resMan.TryContentFileRead(path, out var stream))
             return false;
 
@@ -59,18 +57,31 @@ public sealed partial class MapMigrationSystem : EntitySystem
 
     private void OnBeforeReadEvent(BeforeEntityReadEvent ev)
     {
-        if (!TryReadFile(out var mappings))
-            return;
-
-        foreach (var (key, value) in mappings)
+        // inky edit
+        foreach (var migrationFile in MigrationFiles)
         {
-            if (value is not ValueDataNode valueNode)
+            if (!TryReadFile(migrationFile, out var mappings))
                 continue;
 
-            if (string.IsNullOrWhiteSpace(valueNode.Value) || valueNode.Value == "null")
-                ev.DeletedPrototypes.Add(key);
-            else
-                ev.RenamedPrototypes.Add(key, valueNode.Value);
+            foreach (var (key, value) in mappings)
+            {
+                if (value is not ValueDataNode valueNode)
+                    continue;
+
+                if (string.IsNullOrWhiteSpace(valueNode.Value) || valueNode.Value == "null")
+                {
+                    ev.RenamedPrototypes.Remove(key);
+                    ev.DeletedPrototypes.Add(key);
+                    continue;
+                }
+
+                ev.DeletedPrototypes.Remove(key);
+                if (valueNode.Value == key)
+                    ev.RenamedPrototypes.Remove(key);
+                else
+                    ev.RenamedPrototypes[key] = valueNode.Value;
+            }
         }
+        // /inky edit
     }
 }
