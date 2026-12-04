@@ -25,7 +25,7 @@
     lowPressureMultiplier: 1000
 
 - type: entity
-  parent: [ ArmorHeretic, ClothingOuterBaseToggleable, AllowSuitStorageClothing, BaseMagicalContraband ]
+  parent: [ ArmorHeretic, ClothingOuterStorageBase, AllowSuitStorageClothing, BaseMagicalContraband ]
   id: ClothingOuterArmorHeretic
   name: ominous armor
   description: A ragged, dusty set of robes. Strange eyes line the inside.
@@ -59,6 +59,10 @@
     reduction: 0.25
   - type: HideHereticAura
   - type: HereticClothing
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot
+      storagebase: !type:Container
 
 - type: entity
   abstract: true
@@ -218,7 +222,8 @@
       coefficients:
         Blunt: 0.6
         Slash: 0.6
-        Piercing: 0.4
+        Piercing: 0.6
+        # Ballistic: 0.5 # inky edit
         Heat: 0.5
         Caustic: 0.8
 #      flatReductions:
@@ -456,7 +461,7 @@
     damageCoefficient: 0.7
 
 - type: entity
-  parent: [ ArmorHereticVoidCloak, ClothingOuterBaseToggleable, AllowSuitStorageClothing, BaseMagicalContraband ]
+  parent: [ ArmorHereticVoidCloak, ClothingOuterStorageBase, AllowSuitStorageClothing, BaseMagicalContraband ]
   id: ClothingOuterArmorCloakVoid
   name: void cloak
   description: Black like tar, reflecting no light. Runic symbols line the outside. With each flash you lose comprehension of what you are seeing.
@@ -521,3 +526,7 @@
         base:
           True: { state: transparent-icon }
           False: { state: icon }
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot
+      storagebase: !type:Container
