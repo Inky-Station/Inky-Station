@@ -1,0 +1,61 @@
+# These entity prototype migrations override entries in migration.yml.
+# An empty value or null deletes the entity. Mapping an ID to itself cancels an earlier migration.
+
+# 2026-06-21
+WeaponDisabler: WeaponDisabler
+WeaponLaserSidearm: WeaponDisabler
+
+# 2026-08-21
+ClothingNeckMantleCE: null
+
+# 2026-08-29 Removed skill chips
+SkillChipHeavy: null
+SkillChipLaser: null
+SkillChipMarksmanship: null
+SkillChipMining: null
+SkillChipTool: null
+SkillChipPistol: null
+SkillChipRifle: null
+SkillChipSMG: null
+SkillChipShotgun: null
+SkillChipSniper: null
+SkillChipBludgeon: null
+SkillChipShortBlade: null
+SkillChipLongBlade: null
+SkillChipNonLethal: null
+SkillChipPolearm: null
+SkillChipUnarmed: null
+SkillChipEnergy: null
+SkillChipShield: null
+SkillChipCombatHOS: null
+SkillChipSyndieSoldierTeamLeader: null
+SkillChipSyndieSoldier: null
+SkillChipSyndieVisitor: null
+SkillChipPirateCaptainScooner: null
+SkillChipPirateScooner: null
+SkillChipBlackmarketeer: null
+SkillChipCossack: null
+
+# 2026-10-26
+FoodMango: null
+SpawnMobHumanChangelingArmor: null
+SpawnMobHumanNinjaArmor: null
+
+# 2026-12-05
+GunSafeLaserCarbine: null
+GunSafeShotguns: null
+GunSafeLaserSpec: null
+GunSafeSurplusBallistics: null
+GunSafeMelee: null
+GunSafeRiotLauncher: null
+GunSafePhaser: null
+GunSafeHunter: null
+GunSafeJudo: null
+GunSafeShotgunKammerer: null
+GunSafeLaserCarbineOutdated: null
+GunSafeShotgunEnforcer: null
+GunSafeDisabler: null
+GunSafePistolMk58: null
+GunSafeRifleLecter: null
+GunSafeSubMachineGunDrozd: null
+GunSafeSubMachineGunWt550: null
